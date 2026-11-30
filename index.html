@@ -1259,8 +1259,6 @@ function methodToc(toc){
   if(!ch)return;
   if(t[2]==='h2'&&/^\d+\.\d+|^Қосымша/.test(s)){ch[2].push([t[0],s.replace(/^(\d+\.\d+)\.?\s*/,'$1. ')]);return;}
   if(t[2]==='h2'&&s===s.toUpperCase()&&!ch[2].length){ch[1]=sent(ch[1]+' '+s);return;}
-  /* 1-тараудың атаусыз тармақтары (Құралдың өзектілігі, мақсаты …) */
-  if(t[2]==='h3'&&out.length===1&&/^Құралдың/.test(s))ch[2].push([t[0],'1.'+(ch[2].length+1)+'. '+s]);
  });
  return out;
 }
