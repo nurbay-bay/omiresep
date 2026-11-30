@@ -2,7 +2,7 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<script>window.VIDEO_URL="https://www.youtube.com/shorts/oiUIGLrRwrY"; /* Бейнесабақ сілтемесі: тырнақшаның ішіне YouTube, Google Drive немесе .mp4 сілтемесін қойыңыз */</script>
+<script>window.VIDEO_URL="https://www.youtube.com/shorts/oiUIGLrRwrY"</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Шынайы өмірмен үндескен есептер - Элективті курс</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1626'/><path d='M7 6v19h19' fill='none' stroke='%238fa6c2' stroke-width='2.2' stroke-linecap='round'/><path d='M9 23c5 0 7.5-2.5 10-7.5S23.5 8 27 8' fill='none' stroke='%23ff8a3d' stroke-width='3' stroke-linecap='round'/><circle cx='19' cy='15.5' r='2.2' fill='%23fff'/></svg>">
@@ -1116,11 +1116,11 @@ function QH(h){return String(h).replace(/@@IMG:([^@]+)@@/g,function(m,n){return 
 function startTest(o){CUR=o;if(location.hash==='#test-run')runTest(CUR);else location.hash='test-run';}
 function pageTests(){
  var hist=st('test_hist',[]);
- var h='<div class="page"><div class="stage-head"><div class="eyebrow">Қосымша 5 · ҰБТ форматы</div><h2>Тест тренажері</h2><p class="muted">30 нұсқа (әрқайсысы 13 сұрақтан) және барлық нұсқадан құралатын аралас тест. Суреті немесе формуласы жоғалған сұрақтар автоматты түрде алынып тасталды.</p></div>'+
+ var h='<div class="page"><div class="stage-head"><div class="eyebrow">Қосымша 5 · ҰБТ форматы</div><h2>Тест тренажері</h2><p class="muted">30 нұсқа (әрқайсысы 13 сұрақтан) және барлық нұсқадан құралатын аралас тест.</p></div>'+
   '<div class="card"><h3>Аралас тест</h3><div class="filters"><input id="tn" class="grow" placeholder="Аты-жөнің"><div class="grp"><select id="tc" style="min-width:80px"><option>10</option><option selected>15</option><option>20</option><option>25</option></select><span class="lbl">сұрақ</span><select id="tt" style="min-width:130px"><option value="0">уақытсыз</option><option value="15">15 мин</option><option value="20" selected>20 мин</option><option value="30">30 мин</option><option value="40">40 мин</option></select></div><button class="btn primary" id="mix" style="padding:0 22px">Бастау</button></div></div>'+
   '<div class="card"><h3>Нұсқа бойынша</h3><div class="vgrid">'+D.tests.map(function(v){var ok=v.qs.filter(function(q){return !q.f.length;}).length;return '<button class="vbtn" data-v="'+v.v+'"><b>'+v.v+'-нұсқа</b><small>'+ok+' сұрақ</small></button>';}).join('')+'</div></div>';
  if(hist.length)h+='<div class="card"><h3>Соңғы нәтижелер (осы браузерде)</h3><div class="tw"><table class="doc"><tr><th>Күні</th><th>Оқушы</th><th>Тест</th><th>Нәтиже</th><th>Баға</th></tr>'+hist.slice(-15).reverse().map(function(r){return '<tr><td>'+esc(r.d)+'</td><td>'+esc(r.n)+'</td><td>'+esc(r.t)+'</td><td>'+r.s+'/'+r.m+'</td><td>'+r.g+'/10</td></tr>';}).join('')+'</table></div><button class="btn sm" id="hc">Тарихты тазалау</button></div>';
- if(TEACH)h+='<div class="card teacher"><h3>Мұғалімге: кілттер және тексерілмеген сұрақтар</h3><details><summary>Барлық нұсқалардың кілттері</summary><div class="tw"><table class="doc"><tr><th>Нұсқа</th>'+[1,2,3,4,5,6,7,8,9,10,11,12,13].map(function(i){return '<th>'+i+'</th>';}).join('')+'</tr>'+D.tests.map(function(v){return '<tr><td>'+v.v+'</td>'+v.qs.map(function(q){return '<td'+(q.f.length?' style="color:var(--bad)" title="'+esc(q.f.join(', '))+'"':'')+'>'+(q.a!=null?LET[q.a]:'—')+'</td>';}).join('')+'</tr>';}).join('')+'</table></div></details></div>';
+ if(TEACH)h+='<div class="card teacher"><h3>Мұғалімге: кілттер</h3><details><summary>Барлық нұсқалардың кілттері</summary><div class="tw"><table class="doc"><tr><th>Нұсқа</th>'+[1,2,3,4,5,6,7,8,9,10,11,12,13].map(function(i){return '<th>'+i+'</th>';}).join('')+'</tr>'+D.tests.map(function(v){return '<tr><td>'+v.v+'</td>'+v.qs.map(function(q){return '<td'+(q.f.length?' style="color:var(--bad)" title="'+esc(q.f.join(', '))+'"':'')+'>'+(q.a!=null?LET[q.a]:'—')+'</td>';}).join('')+'</tr>';}).join('')+'</table></div></details></div>';
  h+='</div>';M.innerHTML=h;
  M.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var v=D.tests.filter(function(x){return x.v===+b.getAttribute('data-v');})[0];startTest({name:v.v+'-нұсқа',items:v.qs.filter(function(q){return !q.f.length;}).map(function(q){return {v:v.v,q:q};}),mins:0,who:$('#tn').value.trim()});};});
  $('#mix').onclick=function(){var pool=[];D.tests.forEach(function(v){v.qs.forEach(function(q){if(!q.f.length)pool.push({v:v.v,q:q});});});
@@ -1281,12 +1281,10 @@ function videoEmbed(u){
  return '<video controls preload="metadata" src="'+esc(u)+'"></video>';
 }
 function pageVideo(){
- var url=window.VIDEO_URL||st('video_url','');
+ var url=window.VIDEO_URL||'';
  var h='<div class="page"><div class="stage-head"><div class="eyebrow">Тәжірибе</div><h2>Бейнесабақ</h2><p class="muted">«Шынайы өмірмен үндескен есептер» курсынан ашық сабақтың бейнежазбасы.</p></div><div class="card"><div class="vbox'+(/youtube\.com\/shorts\//.test(url)?' vert':'')+'" id="vb">'+(url?videoEmbed(url):'<video controls preload="metadata" src="video/sabak.mp4"></video>')+'</div><div id="vph" class="vph" hidden><b>'+ic('video')+'Бейнесабақ жақын арада қосылады</b><span>Бейнежазба әлі жүктелмеген.</span></div>'+(/youtu/.test(url)?'<p style="text-align:center;margin-top:12px"><a class="btn sm" href="'+esc(url)+'" target="_blank" rel="noopener">'+ic('ext')+'YouTube-та ашу</a></p>':'')+'</div>';
- if(TEACH)h+='<div class="card teacher"><h3>Мұғалімге: бейнені қалай қосуға болады</h3><ol class="stepsl"><li><b>Ең оңай жолы:</b> бейнені YouTube-қа («Сілтеме арқылы қолжетімді») немесе Google Drive-қа («Сілтемесі бар барлық адам») жүктеп, сілтемесін төменге қойыңыз да, тексеріп көріңіз.</li><li>Сілтемені барлық қолданушыға көрсету үшін kurs.html файлының басындағы <code>window.VIDEO_URL=""</code> жолына сол сілтемені жазыңыз (Блокнотпен ашып өзгертуге болады) немесе маған жіберіңіз — қосып беремін.</li><li>Немесе бейне файлын <code>video/sabak.mp4</code> деген атпен сайт файлының жанындағы <code>video</code> папкасына салыңыз — өзі ашылады.</li></ol><div class="row"><input id="vu" placeholder="https://youtu.be/… немесе https://drive.google.com/file/d/…" style="flex:1;min-width:260px" value="'+esc(st('video_url',''))+'"><button class="btn primary" id="vs">Тексеру</button><button class="btn" id="vc">Тазалау</button></div><p class="small muted">Мұндағы сілтеме тек осы браузерде сақталады.</p></div>';
  h+='</div>';M.innerHTML=h;
  var v=$('#vb video');if(v)v.onerror=function(){$('#vb').hidden=true;$('#vph').hidden=false;};
- if(TEACH){$('#vs').onclick=function(){sv('video_url',$('#vu').value.trim());pageVideo();};$('#vc').onclick=function(){sv('video_url','');pageVideo();};}
 }
 
 /* жұмыс парақтары */
