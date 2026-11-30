@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shynaiy-omir.vercel.app/sitemap.xml
+Sitemap: https://omiresep.vercel.app/sitemap.xml
