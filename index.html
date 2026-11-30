@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Шынайы өмірмен үндескен есептер - Элективті курс</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1626'/><path d='M7 6v19h19' fill='none' stroke='%238fa6c2' stroke-width='2.2' stroke-linecap='round'/><path d='M9 23c5 0 7.5-2.5 10-7.5S23.5 8 27 8' fill='none' stroke='%23ff8a3d' stroke-width='3' stroke-linecap='round'/><circle cx='19' cy='15.5' r='2.2' fill='%23fff'/></svg>">
+<script>window.LESSON_DIR="sabak/";</script>
 <meta name="description" content="10-сыныпқа арналған «Шынайы өмірмен үндескен есептер» элективті курсы: математикалық модельдеу, мәтіндік есептер, қаржылық сауаттылық, пайыз, экология. 34 сағаттық бағдарлама, ҚТЖ, ҚМЖ, интерактивті сабақтар, есептер банкі және тест. Авторы — Байманова Ж.К.">
 <meta name="author" content="Байманова Жаркына Калимовна">
 <meta name="robots" content="index,follow">
@@ -554,7 +555,7 @@ table.dg td.lv{font-size:.78rem;color:var(--muted)}td.up{color:var(--ok);font-we
  --grid:rgba(15,27,45,.045);--grid2:rgba(15,27,45,.07);--plot:#e8590c;--plot2:#2f6fd6;--navy:#0b1626}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--grid:rgba(160,190,230,.04);--grid2:rgba(160,190,230,.07);--plot:#ff8a3d;--plot2:#6aa5ff;--navy:#081120}}
 :root[data-theme="dark"]{--grid:rgba(160,190,230,.04);--grid2:rgba(160,190,230,.07);--plot:#ff8a3d;--plot2:#6aa5ff;--navy:#081120}
-body{background-color:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-attachment:fixed}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
 h1,h2,h3{font-family:var(--f-display);letter-spacing:-.01em}
 svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 svg.i.sm{width:.85em;height:.85em;margin-left:4px;opacity:.7}
@@ -600,7 +601,7 @@ details.guide>summary{display:flex;align-items:center;gap:10px}details.guide>sum
 .hx-m{margin:0;background:rgba(6,14,28,.82);border:1px solid rgba(160,210,255,.18);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .hx-m figcaption{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem}
 .hx-m .mk{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:#ff8a3d;border:1px solid rgba(255,138,61,.5);border-radius:20px;padding:2px 8px;display:inline-flex;align-items:center;gap:6px}
-.hx-m .mk:before{content:'';width:6px;height:6px;border-radius:50%;background:#ff8a3d;animation:pls 1.6s infinite}
+.hx-m .mk:before{content:'';width:6px;height:6px;border-radius:50%;background:#ff8a3d;animation:pls 1.6s infinite;will-change:opacity}
 @keyframes pls{50%{opacity:.25}}
 .hfx{font-family:var(--f-math);font-size:1.15rem;color:#e9f1fb}.hfx i{color:#ffb37a}.hfx sup{font-size:.7em}
 #plot{width:100%;height:auto;display:block;font-family:var(--f-mono);touch-action:pan-y}
@@ -960,7 +961,7 @@ function segNav(id,wsN,mode){function b(m,h,t){return '<button type="button" dat
 function arrows(prev,next){return '<span class="arr"><a class="btn sm" href="'+prev+'" title="Алдыңғы">←</a><a class="btn sm" href="'+next+'" title="Келесі">→</a></span>';}
 function navTool(l,mode){
  var i=LS.indexOf(l),P=LS[i-1],N=LS[i+1];
- return '<div class="ltool"><a class="btn sm" href="#ktp-'+l.id+'" title="Күнтізбелік-тақырыптық жоспардағы осы сабақ">'+ic('calendar')+'ҚТЖ</a><span class="t">'+l.num+'. '+esc(l.title)+'</span>'+segNav(l.id,l.id,mode)+(mode==='lesson'?'<button class="btn sm" id="newTab" type="button">Жаңа терезеде ↗</button>':'')+arrows(P?'#'+mode+'-'+P.id:'#home',N?'#'+mode+'-'+N.id:'#home')+'</div>';
+ return '<div class="ltool"><a class="btn sm" href="#ktp-'+l.id+'" title="Күнтізбелік-тақырыптық жоспардағы осы сабақ">'+ic('calendar')+'ҚТЖ</a><span class="t">'+l.num+'. '+esc(l.title)+'</span>'+segNav(l.id,l.id,mode)+(mode==='lesson'?(window.LESSON_DIR?'<a class="btn sm" id="newTab" href="'+window.LESSON_DIR+l.id+'.html" target="_blank" rel="noopener">Жаңа терезеде ↗</a>':'<button class="btn sm" id="newTab" type="button">Жаңа терезеде ↗</button>'):'')+arrows(P?'#'+mode+'-'+P.id:'#home',N?'#'+mode+'-'+N.id:'#home')+'</div>';
 }
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.ltool [data-h]');if(t)location.hash=t.getAttribute('data-h');});
 function pageLesson(id){
@@ -968,7 +969,7 @@ function pageLesson(id){
  M.className='h-main full';
  M.innerHTML=navTool(l,'lesson')+'<iframe class="lesson" title="'+esc(l.title)+'"></iframe>';
  var f=$('iframe.lesson',M);f.onload=function(){try{var w=f.contentWindow;TOPW=w;w.addEventListener('scroll',function(){if(TOPW===w)topCheck();},{passive:true});topCheck();}catch(x){}};f.srcdoc=lessonHtml(l);
- $('#newTab').onclick=function(){try{var u=URL.createObjectURL(new Blob([lessonHtml(l)],{type:'text/html'}));window.open(u,'_blank');}catch(e){toast('Ашылмады.');}};
+ if($('#newTab').tagName==='BUTTON')$('#newTab').onclick=function(){try{var u=URL.createObjectURL(new Blob([lessonHtml(l)],{type:'text/html'}));window.open(u,'_blank');}catch(e){toast('Ашылмады.');}};
 }
 
 /* ---------- ҚМЖ ---------- */
